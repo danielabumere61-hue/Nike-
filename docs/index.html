@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Sister Nike 👑</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&family=Source+Code+Pro:wght@900&display=swap');
+
+        :root {
+            --primary: #8e24aa;
+            --gold: #ffd700;
+            --cake-glow: rgba(255, 215, 0, 0.6);
+            --heart-red: #ff4b2b;
+            --heart-pink: #ff416c;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #0f0c29;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- GLITCH COUNTDOWN --- */
+        #glitch-container {
+            position: fixed; inset: 0; z-index: 2000;
+            background: #000; display: none;
+            justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        .glitch-num {
+            font-size: clamp(8rem, 20vw, 15rem); font-family: 'Source Code Pro', monospace;
+            color: var(--gold); position: relative;
+            text-shadow: 0.05em 0 0 rgba(255,0,0,.75), -0.025em -0.05em 0 rgba(0,255,0,.75), 0.025em 0.05em 0 rgba(0,0,255,.75);
+            animation: glitch 500ms infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255,0,0,.75), -0.05em -0.025em 0 rgba(0,255,0,.75); }
+            50% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,.75), 0.025em 0.025em 0 rgba(0,0,255,.75); }
+            100% { text-shadow: -0.025em 0 0 rgba(255,0,0,.75), -0.025em -0.05em 0 rgba(0,255,0,.75); }
+        }
+
+        /* --- ACCESS GATE --- */
+        #access-gate {
+            position: fixed; inset: 0; z-index: 1000;
+            background: linear-gradient(to bottom, #2c3e50, #000000);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .gate-card {
+            background: rgba(255, 255, 255, 0.05); padding: clamp(20px, 5vw, 50px);
+            border-radius: 40px; border: 2px solid var(--gold); text-align: center;
+            width: 100%; max-width: 400px;
+        }
+        input {
+            padding: 15px; border-radius: 15px; border: none; width: 100%;
+            margin-bottom: 20px; text-align: center; font-size: 1.1rem;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        /* --- MAIN WRAPPER --- */
+        #main-wrapper { 
+            display: none; padding: 20px; text-align: center; 
+            height: 100vh; width: 100vw;
+            background: linear-gradient(135deg, var(--heart-red), var(--heart-pink));
+            overflow-y: auto;
+        }
+
+        /* --- CAKE --- */
+        .cake-container { 
+            position: relative; width: clamp(160px, 35vw, 220px); height: clamp(160px, 35vw, 220px); 
+            margin: 15px auto; cursor: pointer; 
+            filter: drop-shadow(0 0 20px var(--cake-glow));
+            animation: cakeFloat 3s infinite ease-in-out;
+        }
+        @keyframes cakeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .tier { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50% / 20%; }
+        .btm { width: 100%; height: 45%; bottom: 0; z-index: 1; background: #fff; }
+        .top { width: 75%; height: 35%; bottom: 35%; z-index: 2; background: #fff; }
+        .icing { position: absolute; top: 0; width: 100%; height: 30%; background: #ff4081; border-radius: 50% / 40%; }
+
+        .candle {
+            width: 10px; height: 35px; background: var(--gold);
+            position: absolute; bottom: 65%; left: 50%; transform: translateX(-50%);
+            z-index: 10; border-radius: 5px;
+        }
+        .flame {
+            width: 14px; height: 22px; background: #ff9100;
+            position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            border-radius: 50% 50% 20% 20%; box-shadow: 0 0 20px #ff9100;
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        /* --- WISH BOX --- */
+        #wish-ui { 
+            display: none; width: 100%; max-width: 400px; margin: 0 auto; 
+            padding-bottom: 20px;
+        }
+        #wish-in { 
+            box-shadow: none; border: 2px solid white; background: rgba(255,255,255,0.2); 
+            color: white; width: 100%;
+        }
+
+        /* --- TOUCHING LETTER --- */
+        #letter {
+            display: none; background: rgba(255, 255, 255, 0.98); color: #333; padding: clamp(20px, 5vw, 40px);
+            border-radius: 25px; margin: 20px auto; max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-top: 8px solid var(--primary);
+            text-align: left; line-height: 1.6;
+        }
+        #letter h2 { font-family: 'Dancing Script'; color: var(--heart-red); font-size: 2rem; margin-top: 0; }
+        #letter p { font-size: 0.95rem; margin-bottom: 15px; }
+
+        @keyframes flicker { to { opacity: 0.8; } }
+        .sparkle { position: absolute; background: white; border-radius: 50%; pointer-events: none; animation: fly 1s forwards; z-index: 3000; }
+        @keyframes fly { to { transform: translateY(-100px) scale(0); opacity: 0; } }
+        
+        .unlock-btn {
+            background: var(--gold); padding: 15px 30px; border-radius: 50px; 
+            border: none; cursor: pointer; font-weight: 700; width: 100%;
+        }
+    </style>
+</head>
+<body onmousemove="createSparkle(event)" ontouchmove="createSparkle(event.touches[0])">
+
+    <div id="access-gate">
+        <div class="gate-card">
+            <h1 style="font-family: 'Dancing Script'; color: var(--gold); font-size: 2.5rem;">Nike's Entrance 👑</h1>
+            <p>Enter Birthday Date</p>
+            <input type="text" id="pass" placeholder="e.g. May 5">
+            <button class="unlock-btn" onclick="startSequence()">Unlock My Heart ❤️</button>
+        </div>
+    </div>
+
+    <div id="glitch-container">
+        <div class="glitch-num" id="count-num">3</div>
+    </div>
+
+    <div id="main-wrapper">
+        <h1 style="color: white; font-family: 'Dancing Script'; font-size: clamp(2.2rem, 7vw, 3.5rem); margin: 15px 0;">Happy Birthday, Nike! 👑</h1>
+        
+        <div class="cake-container" onclick="blowCandle()">
+            <div class="candle" id="candle-obj"><div class="flame" id="flame"></div></div>
+            <div class="tier top"><div class="icing"></div></div>
+            <div class="tier btm"><div class="icing"></div></div>
+        </div>
+
+        <h2 id="hint-text" style="font-size: 1.1rem; margin-bottom: 10px;">Tap the cake to make a wish! 🎂</h2>
+
+        <div id="wish-ui">
+            <input type="text" id="wish-in" placeholder="My secret wish is...">
+            <br><br>
+            <button class="unlock-btn" style="background: white; color: var(--heart-red);" onclick="revealLetter()">Send Wish to Stars ✨</button>
+        </div>
+
+        <div id="letter">
+            <h2>To My Dearest Sister, Nike</h2>
+            <p>Nike, I chose this glowing, warm background because it reminds me of the light you bring into every room you enter. You aren’t just my sister; you are a constant reminder of what it means to be strong, kind, and truly exceptional.</p>
+            <p>Today, May 5th, is one of my favorite days because it’s the day the world got a little brighter. Watching you grow and chase your dreams makes me incredibly proud—more than I probably say out loud. You deserve a life filled with the same joy and warmth you give to everyone around you.</p>
+            <p>I hope your birthday wish today is just the beginning of a year where everything falls perfectly into place for you. Know that no matter where life takes us, I am always in your corner, rooting for you louder than anyone else.</p>
+            <p>Happy Birthday, Nike. May your day be as beautiful and rare as you are.</p>
+            <p style="text-align: right; font-weight: bold; color: var(--heart-red); margin-bottom: 0;">- With all my love, Your Brother ❤️</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function startSequence() {
+            const val = document.getElementById('pass').value.toLowerCase().trim();
+            if(val === "may 5") {
+                document.getElementById('access-gate').style.display = 'none';
+                const gc = document.getElementById('glitch-container');
+                gc.style.display = 'flex';
+                let count = 3;
+                const timer = setInterval(() => {
+                    count--;
+                    if(count > 0) { document.getElementById('count-num').innerText = count; }
+                    else {
+                        clearInterval(timer);
+                        gc.style.display = 'none';
+                        document.getElementById('main-wrapper').style.display = 'block';
+                    }
+                }, 1000);
+            } else { alert("Enter the correct date (May 5)! ❤️"); }
+        }
+
+        function createSparkle(e) {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.width = '6px'; s.style.height = '6px';
+            s.style.left = e.pageX + 'px'; s.style.top = e.pageY + 'px';
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 1000);
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('hint-text').innerText = "Wish Received! ✨";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            setTimeout(() => { document.getElementById('wish-ui').style.display = 'block'; }, 600);
+        }
+
+        function revealLetter() {
+            if(!document.getElementById('wish-in').value) return alert("Write your wish first!");
+            document.getElementById('wish-ui').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+            confetti({ particleCount: 100, shapes: ['heart'], colors: ['#ff4b2b', '#ffffff'] });
+        }
+    </script>
+</body>
+                                    </html>
